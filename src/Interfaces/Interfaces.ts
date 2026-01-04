@@ -27,7 +27,7 @@ export interface Ierror{
     price:string
 }; 
 export interface Icategory{
-    id:string;
+    id?:string;
     name:string;
     imageURL:string;
 }

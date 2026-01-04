@@ -6,12 +6,12 @@ import { categories } from '../../Data/Data'
 import type { Icategory } from '../../Interfaces/Interfaces'
 
 interface Iprops{
-  selectedcategory:Icategory;
+  selectedcategory:{name:string ,imageURL:string;};
   setSelectedcategory:(val : Icategory) => void ;
 }
 
 export default function Selectmenu({selectedcategory , setSelectedcategory}:Iprops) {
-  const [categoryes] = useState(categories)
+  const [categoryes] = useState(categories);
 
   return (
     <Listbox value={selectedcategory} onChange={setSelectedcategory}>

@@ -123,7 +123,7 @@ function App() {
       return;
     }
     const products = [...allproducts]
-    products[index] ={...editproduct , category:{...selected}};
+    products[index] ={...editproduct};
     setallproducts(products)
     
     seteditproduct(defaultvalue)
@@ -208,9 +208,6 @@ function App() {
 
       <MyModal close={closeeditmodal} open={openeditmodal} isopen={isOpenedit} title="edit the product">
         <form className='flex flex-col gap-2' onSubmit={handleeditsubmit}>
-
-          <Selectmenu selectedcategory={selected} setSelectedcategory={setSelected} /> 
-
           {addinputwitherrormsg("title","Title","title")}
           {addinputwitherrormsg("description","Description","description")}
           {addinputwitherrormsg("imageURL","Image URL","imageURL")}
@@ -228,7 +225,7 @@ function App() {
                   }
                   seteditproduct((prev)=>({...prev , colors:tempcolors}))
                 }}
-              />
+                />
               })
             } 
           </div>
@@ -241,6 +238,7 @@ function App() {
             }
           </div>
 
+          <Selectmenu selectedcategory={editproduct.category} setSelectedcategory={(value)=> seteditproduct({...editproduct , category:value})} /> 
           <div className='flex space-x-2 mt-3'>
             <Button className='bg-blue-500 w-full'>finish edit</Button>
             <Button className='bg-red-500 w-full' type='button'  onClick={()=>closeeditmodal()}>cancel</Button>
